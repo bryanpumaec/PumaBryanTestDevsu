@@ -1,0 +1,9 @@
+<button class="btn" [ngClass]="[
+    color, 
+    loading() ? 'loading' : '', 
+    disabled() ? 'disabled' : ''
+  ]" (click)="handleClick()" [disabled]="loading() || disabled()">
+  <span *ngIf="loading()" class="spinner"></span>
+  <span *ngIf="icon && !loading()" class="btn-icon material-symbols-outlined">{{ icon }}</span>
+  <span class="btn-text">{{ text }}</span>
+</button>

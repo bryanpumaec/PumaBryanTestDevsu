@@ -1,0 +1,11 @@
+<div class="home-container">
+    <h1 class="title">Panel de Gestión Banco <span class="business-name">Devsu</span></h1>
+    <p class="subtitle">Bienvenido, aquí puedes administrar todas las funcionalidades de la plataforma</p>
+    <div class="cards">
+        @for (item of dataHome; track item.id; let i = $index) {
+        <div class="card" (click)="navigateTo(item.route)">
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.description }}</p>
+        </div>
+        }
+    </div>

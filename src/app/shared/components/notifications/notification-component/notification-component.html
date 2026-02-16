@@ -1,0 +1,23 @@
+<div 
+  class="notification-overlay"
+  *ngIf="isVisible()"
+  [class.visible]="isVisible()">    <div class="notification-box" [class]="'notification-' + config.type" [class.visible]="isVisible()"
+        (click)="$event.stopPropagation()">
+        <div class="notification-icon">
+            <span class="material-symbols-outlined" [class.loading]="config.type === 'loading'">
+                {{ getIcon() }}
+            </span>
+        </div>
+        <div class="notification-content">
+            <h3 class="notification-title">{{ config.title }}</h3>
+            @if(config.message) {
+            <p class="notification-message">{{ config.message }}</p>
+            }
+        </div>
+        @if(config.showCloseButton) {
+        <button class="notification-close" (click)="close()">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        }
+    </div>
+</div>

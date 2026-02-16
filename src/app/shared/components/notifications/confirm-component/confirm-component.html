@@ -1,0 +1,22 @@
+<div class="modal-overlay" [class.visible]="isVisible()" (click)="cancel()">
+    <div class="modal-box" [class]="'modal-' + config.type" [class.visible]="isVisible()"
+        (click)="$event.stopPropagation()">
+        <div class="modal-icon">
+            <span class="material-symbols-outlined">
+                {{ config.icon }}
+            </span>
+        </div>
+        <div class="modal-content">
+            <h3 class="modal-title">{{ config.title }}</h3>
+            <p class="modal-message">{{ config.message }}</p>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-cancel" (click)="cancel()">
+                {{ config.cancelText }}
+            </button>
+            <button class="btn btn-confirm" [class]="'btn-' + config.type" (click)="confirm()">
+                {{ config.confirmText }}
+            </button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,84 @@
+@use '../../../../scss/variables' as *;
+
+.dropdown-menu {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 160px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  overflow: hidden;
+
+  &.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    font-size: 0.9rem;
+    color: #333;
+
+    .material-symbols-outlined {
+      font-size: 1.1rem;
+      color: #666;
+    }
+
+    &:hover {
+      background-color: #f5f9ff;
+
+      .material-symbols-outlined {
+        color: $primary;
+      }
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    &.danger {
+      color: #d32f2f;
+
+      .material-symbols-outlined {
+        color: #d32f2f;
+      }
+
+      &:hover {
+        background-color: #ffebee;
+      }
+    }
+
+    &.warning {
+      color: #f57c00;
+
+      .material-symbols-outlined {
+        color: #f57c00;
+      }
+
+      &:hover {
+        background-color: #fff3e0;
+      }
+    }
+
+    &.success {
+      color: #388e3c;
+
+      .material-symbols-outlined {
+        color: #388e3c;
+      }
+
+      &:hover {
+        background-color: #e8f5e9;
+      }
+    }
+  }
+}

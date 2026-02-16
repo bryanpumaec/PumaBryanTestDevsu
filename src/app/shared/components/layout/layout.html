@@ -1,0 +1,28 @@
+<div class="layout-products">
+  <nav class="navbar">
+    <div class="logo" (click)="redirectToHome()">
+      <span class="material-symbols-outlined business-name">
+        assured_workload
+      </span>Banco<span class="business-name">Devsu</span>
+    </div>
+    <ul class="nav-links">
+      <li class="actions-title">Acciones rápidas</li>
+      <li class="vertical-divider"></li>
+      <li>
+        <a routerLink="/products/list" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+          <span class="material-symbols-outlined icon">list</span>
+          <span class="link-text">Catálogo de Productos</span>
+        </a>
+      </li>
+      <!-- <li>
+        <a routerLink="/products/new" routerLinkActive="active-link" [routerLinkActiveOptions]="{ exact: true }">
+          <span class="material-symbols-outlined icon">add_circle</span>
+          <span class="link-text">Nuevo Producto</span>
+        </a>
+      </li> -->
+    </ul>
+  </nav>
+  <div class="container">
+    <router-outlet></router-outlet>
+  </div>
+</div>

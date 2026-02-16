@@ -1,0 +1,120 @@
+<div class="table-wrapper">
+  <div class="table-actions">
+    <div class="search-container">
+      <input type="text" [ngModel]="searchTerm()" (ngModelChange)="updateSearch($event)" placeholder="Buscar..."
+        class="search-input" [disabled]="loading()" />
+      @if(searchTerm()){
+      <button class="clear-btn" (click)="clearFilter()" [disabled]="loading()">
+        <span class="material-symbols-outlined">filter_alt_off</span>
+      </button>
+      }
+    </div>
+    @if(showAddButton()){
+    <app-button (clicked)="onAddClick()" [text]="addButtonLabel()" [icon]="addButtonIcon()" [color]="'primary'"
+      [disabled]="loading()" />
+    }
+  </div>
+  <div class="table-responsive">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          @for (col of columns(); track col.key){
+          <th (click)="col.sorter && !loading() ? onSort(col.key) : null"
+            [style.cursor]="col.sorter && !loading() ? 'pointer' : 'default'"
+            [ngStyle]="{ width: col._style?.width || 'auto', textAlign: col._style?.textAlign || 'left' }"
+            [ngClass]="col._classes || ''" [class.vertical-lines]="showVerticalLines()">
+            <div class="th-content">
+              <span>{{ col.label }}</span>
+              @if(col.tooltip){
+              <span class="material-symbols-outlined info-icon" (mouseenter)="showTooltip($event, col.tooltip)"
+                (mouseleave)="hideTooltip()">
+                info
+              </span>
+              }
+            </div>
+            @if(col.sorter) {
+            @if(sortColumn() === col.key && sortDirection() === 'asc') {
+            <span class="material-symbols-outlined info-icon">
+              arrow_upward
+            </span>
+            } @else if(sortColumn() === col.key && sortDirection() === 'desc') {
+            <span class="material-symbols-outlined info-icon">
+              arrow_downward
+            </span>
+            } @else {
+            <span class="material-symbols-outlined info-icon">
+              unfold_more
+            </span>
+            }
+            }
+          </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if(loading()){
+        <tr>
+          <td [attr.colspan]="columnsCount()" [class.vertical-lines]="showVerticalLines()" class="loading-cell">
+            <div class="spinner"></div>
+            <span>Cargando datos...</span>
+          </td>
+        </tr>
+        } @else if(paginatedData().length === 0){
+        <tr>
+          <td [attr.colspan]="columnsCount()" [class.vertical-lines]="showVerticalLines()" class="no-data">No existen
+            registros</td>
+        </tr>
+        } @else {
+        @for (row of paginatedData(); track row.id || $index) {
+        <tr [class.vertical-lines]="showVerticalLines()">
+          @for (col of columns(); track col.key) {
+          <td [ngClass]="col._classes || ''" [class.vertical-lines]="showVerticalLines()">
+            @if(col.type === 'image') {
+            <div class="avatar-container">
+              <img [src]="row[col.key]" [alt]="row.name || 'Avatar'"
+                [class]="'avatar avatar-' + (col.imageConfig?.shape || 'circle') + ' avatar-' + (col.imageConfig?.size || 'medium')"
+                (error)="onImageError($event, col.imageConfig?.fallbackIcon)" />
+            </div>
+            }
+            @else if(col.key !== 'actions') {
+            @if(col.template) {
+            {{ col.template(row) }}
+            } @else {
+            {{ row[col.key] }}
+            } } @else {
+            <div class="actions-cell">
+              <button class="menu-button" (click)="toggleDropdown($event, row)">
+                <span class="material-symbols-outlined">more_vert</span>
+              </button>
+            </div>
+            }
+          </td>
+          }
+        </tr>
+        }
+        }
+      </tbody>
+    </table>
+  </div>
+  @if(!loading() && data().length > 0){
+  <div class="table-footer">
+    <div class="result-count">
+      {{ resultCountText() }}
+    </div>
+    <div class="page-size-selector">
+      <select [ngModel]="pageSize()" (ngModelChange)="changePageSize($event)" class="page-size-select">
+        @for(option of pageSizeOptions; track option){
+        <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </div>
+  </div>
+  }
+  @if(totalPages() > 1 && !loading()) {
+  <div class="pagination">
+    <button (click)="changePage(currentPage() - 1)" [disabled]="currentPage() === 1">Anterior</button>
+    <span>Página {{ currentPage() }} de {{ totalPages() }}</span>
+    <button (click)="changePage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">Siguiente</button>
+  </div>
+  }
+</div>

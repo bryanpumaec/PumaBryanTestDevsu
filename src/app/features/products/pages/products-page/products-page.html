@@ -1,0 +1,12 @@
+<app-table 
+[columns]="columns" 
+[data]="products()" 
+[loading]="loadingData()" 
+(action)="handleAction($event)"
+[showVerticalLines]="false" 
+[actions]="actions" 
+[showAddButton]="true" 
+[addButtonLabel]="'Agregar producto'" 
+[addButtonIcon]="'add'"
+(addClicked)="redirectToAddProduct()"
+/>

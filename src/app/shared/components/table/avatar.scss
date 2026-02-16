@@ -1,0 +1,59 @@
+@use '../../../../scss/variables' as *;
+
+.avatar-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar {
+  object-fit: cover;
+  display: block;
+  background-color: $foreground;
+  border: 2px solid $foreground;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &.avatar-circle {
+    border-radius: 50%;
+  }
+
+  &.avatar-rounded {
+    border-radius: 8px;
+  }
+
+  &.avatar-square {
+    border-radius: 0;
+  }
+
+  &.avatar-small {
+    width: 32px;
+    height: 32px;
+  }
+
+  &.avatar-medium {
+    width: 48px;
+    height: 48px;
+  }
+
+  &.avatar-large {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $foreground; 
+  color: white;
+}
+.avatar-fallback {
+  background-color: lighten($foreground, 5%);
+}

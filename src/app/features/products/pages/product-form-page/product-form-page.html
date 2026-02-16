@@ -1,0 +1,95 @@
+<div class="form-container">
+    <div class="form-card">
+        <h1 class="form-title">{{ isEditMode() ? 'Editar Producto' : 'Formulario de Registro' }}</h1>
+        <hr>
+        <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="id" class="form-label">
+                        ID <span class="required">*</span>
+                    </label>
+                    <input type="text" id="id" formControlName="id" class="form-input"
+                        [class.error]="isFieldInvalid('id')" placeholder="Ej: trj-crd" />
+                    @if(isValidating('id')){
+                    <span class="validating-text">
+                        <span class="spinner-inline"></span>
+                        Verificando ID...
+                    </span>
+                    }
+                    @if(isFieldInvalid('id')){
+                    <span class="error-text">{{ getFieldError('id') }}</span>
+                    }
+                </div>
+                <div class="form-field">
+                    <label for="name" class="form-label">
+                        Nombre <span class="required">*</span>
+                    </label>
+                    <input type="text" id="name" formControlName="name" class="form-input"
+                        [class.error]="isFieldInvalid('name')" placeholder="Ej: Tarjeta de crédito" />
+                    @if(isFieldInvalid('name')){
+                    <span class="error-text">{{ getFieldError('name') }}</span>
+                    }
+                </div>
+                <div class="form-field">
+                    <label for="description" class="form-label">
+                        Descripción <span class="required">*</span>
+                    </label>
+                    <textarea id="description" formControlName="description" class="form-textarea"
+                        [class.error]="isFieldInvalid('description')"
+                        placeholder="Ej: Tarjeta de consumo bajo la modalidad de crédito" rows="1"></textarea>
+                    @if(isFieldInvalid('description')){
+                    <span class="error-text">{{ getFieldError('description') }}</span>
+                    }
+                </div>
+                <div class="form-field">
+                    <label for="logo" class="form-label">
+                        Logo (URL) <span class="required">*</span>
+                    </label>
+                    <input type="text" id="logo" formControlName="logo" class="form-input"
+                        [class.error]="isFieldInvalid('logo')" placeholder="https://ejemplo.com/logo.png" />
+                    @if(isFieldInvalid('logo')){
+                    <span class="error-text">{{ getFieldError('logo') }}</span>
+                    }
+                </div>
+                <div class="form-field">
+                    <label for="date_release" class="form-label">
+                        Fecha de liberación <span class="required">*</span>
+                    </label>
+                    <input type="date" lang="es" place id="date_release" formControlName="date_release"
+                        class="form-input" [class.error]="isFieldInvalid('date_release')" />
+                    @if(isFieldInvalid('date_release')){
+                    <span class="error-text">{{ getFieldError('date_release') }}</span>
+                    }
+                </div>
+                <div class="form-field">
+                    <label for="date_revision" class="form-label">
+                        Fecha de revisión <span class="required">*</span>
+                    </label>
+                    <input type="date" id="date_revision" formControlName="date_revision" class="form-input" />
+                    <span class="help-text">Se calcula automáticamente (1 año después de la liberación)</span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                @if (isEditMode()) {
+                <button type="button" class="btn btn-secondary" (click)="returnToList()" [disabled]="loading()">
+                    Volver
+                </button>
+                } @else {
+                <button type="button" class="btn btn-secondary" (click)="resetForm()" [disabled]="loading()">
+                    Reiniciar
+                </button>
+                }
+                <button type="submit" class="btn btn-primary"
+                    [disabled]="productForm.invalid || loading() || isValidating('id')">
+                    @if(loading()){
+                    <span class="spinner-small"></span>
+                    Guardando...
+                    } @else {
+                    {{ isEditMode() ? 'Actualizar' : 'Agregar' }}
+                    }
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

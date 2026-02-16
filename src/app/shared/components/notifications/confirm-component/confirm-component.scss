@@ -1,0 +1,174 @@
+@use '../../../../../scss/variables' as *;
+
+:host {
+  display: block;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100000;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+
+  &.visible {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+    pointer-events: auto;
+  }
+}
+
+.modal-box {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 450px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  transform: scale(0.8) translateY(-20px);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &.visible {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+
+  .modal-danger & {
+    background: #ffebee;
+    color: #d32f2f;
+  }
+
+  .modal-warning & {
+    background: #fff3e0;
+    color: #f57c00;
+  }
+
+  .modal-info & {
+    background: #e3f2fd;
+    color: #1976d2;
+  }
+}
+
+.modal-content {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 0.75rem 0;
+  line-height: 1.4;
+}
+
+.modal-message {
+  font-size: 0.95rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+
+  &.btn-cancel {
+    background: #f5f5f5;
+    color: #666;
+
+    &:hover {
+      background: #e0e0e0;
+    }
+  }
+
+  &.btn-confirm {
+    color: white;
+
+    &.btn-danger {
+      background: #d32f2f;
+
+      &:hover {
+        background: darken(#d32f2f, 10%);
+      }
+    }
+
+    &.btn-warning {
+      background: #f57c00;
+
+      &:hover {
+        background: darken(#f57c00, 10%);
+      }
+    }
+
+    &.btn-info {
+      background: #1976d2;
+
+      &:hover {
+        background: darken(#1976d2, 10%);
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-box {
+    padding: 1.5rem;
+  }
+
+  .modal-icon {
+    width: 56px;
+    height: 56px;
+
+    .material-symbols-outlined {
+      font-size: 32px;
+    }
+  }
+
+  .modal-title {
+    font-size: 1.125rem;
+  }
+
+  .modal-message {
+    font-size: 0.9rem;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}
